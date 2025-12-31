@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: hello-spring
+  datasource:
+#    url: jdbc:h2:./data/demo
+    url: jdbc:h2:mem:testdb # mem 방식으로 h2 라는 냉장고에 testdb 라는 문자열의 이름을 dB 에 저장하겠따
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+
+      # ddl -> 테이블 구조를 변경하는건데, 이걸 자동으로 해주겠다 가 ddl-auto 의 설정입니다.
+      # 테이블 구조가 변경되는 걸 어떻게 감지해? JPA 가 뭘 보고?kkjlkjkljkl
+      # 바로 annotation, 우리의 스티커들을 보고 선택을 합니다
+
+
+logging:
+  level:
+    ding.co.hellospring: warn
+    org.hibernate.SQL: debug
